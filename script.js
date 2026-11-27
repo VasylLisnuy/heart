@@ -96,6 +96,11 @@ function build() {
       ? i * OUTLINE_DELAY
       : outlineCount * OUTLINE_DELAY + (i - outlineCount) * FILL_DELAY;
     el.style.animationDelay = delay + "ms";
+    // коли слово з'явилось — вмикаємо м'яке світіння (з випадковим зсувом, щоб мерехтіло не синхронно)
+    el.addEventListener("animationend", () => {
+      el.style.animationDelay = -(Math.random() * 2.5) + "s";
+      el.classList.add("glow");
+    }, { once: true });
     container.appendChild(el);
   });
 }
